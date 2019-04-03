@@ -1,5 +1,4 @@
-For all config options:
-* Configuration object for all config options
+Please, check out:
 
-For all Mastercard predefined config options:
-* Service configurations
+* [Configuration object](https://github.com/Mastercard/client-encryption-nodejs/wiki/Configuration-Object), for all config options
+* [Service configurations](https://github.com/Mastercard/client-encryption-nodejs/wiki/Mastercard-Services-Configuration), for all Mastercard predefined config options:
