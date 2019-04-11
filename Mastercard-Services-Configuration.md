@@ -38,6 +38,7 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
   encryptedValueFieldName: 'encryptedData',
   oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
+  publicKeyFingerprintType: "certificate",
     
   dataEncoding: 'hex',
     
@@ -110,6 +111,7 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
   encryptedValueFieldName: 'encryptedData',
   oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
+  publicKeyFingerprintType: "certificate",
 
   dataEncoding: 'hex',
 
@@ -159,7 +161,33 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
 ### [Payment Account Management](https://developer.mastercard.com/documentation/payment-account-management) <a name="payment-account-management"></a>
 
 ```js
+{
+  paths: [
+    {
+      path: "/pushAccount",
+      toEncrypt: [
+        {
+          element: "pushFundingAccount.encryptedPayload.encryptedData",
+          obj: "pushFundingAccount.encryptedPayload"
+        }],
+      toDecrypt: []
+    }
+  ],
 
+  oaepPaddingDigestAlgorithm: 'SHA-512',
+
+  ivFieldName: 'iv',
+  encryptedKeyFieldName: 'encryptedKey',
+  encryptedValueFieldName: 'encryptedData',
+  oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
+  publicKeyFingerprintFieldName: 'publicKeyFingerprint',
+  publicKeyFingerprintType: "publicKey",
+
+  dataEncoding: 'hex',
+
+  encryptionCertificate: "./path/to/your/encryption.crt",
+  privateKey: "./path/to/private.key"
+}
 ```
 
 ### [Payment Account Reference Inquiry](https://developer.mastercard.com/documentation/payment-account-reference) <a name="payment-account-reference-inquiry"></a>
@@ -209,6 +237,7 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
   encryptedValueFieldName: 'items',
   oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
+  publicKeyFingerprintType: "certificate",
 
   dataEncoding: 'base64',
 
@@ -250,7 +279,7 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
 
   dataEncoding: 'base64',
 
-  publicKeyFingerprint: "4bf20ad33(...)9b5f0f9d",
+  publicKeyFingerprintType: "publicKey",
   encryptionCertificate: "./path/to/your/encryption.crt.pem",
 
 
