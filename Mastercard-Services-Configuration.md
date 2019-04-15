@@ -21,11 +21,11 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
 {
   paths: [
     {
-      path: "/closeAccount",
+      path: "/pushAccount",
       toEncrypt: [
         {
-          element: "encryptedPayload.encryptedData",
-          obj: "encryptedPayload"
+          element: "pushFundingAccount.encryptedPayload.encryptedData",
+          obj: "pushFundingAccount.encryptedPayload"
         }],
       toDecrypt: []
     }
