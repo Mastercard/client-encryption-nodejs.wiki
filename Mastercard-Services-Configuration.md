@@ -60,8 +60,8 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
         }],
       toDecrypt: [
         {
-          element: "tokenDetail.encryptedData",
-          obj: "tokenDetail"
+          element: "tokenDetail",
+          obj: "tokenDetail.encryptedData"
         }
       ]
     },
@@ -79,8 +79,8 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
       toEncrypt: [],
       toDecrypt: [
         {
-          element: "tokenDetail.encryptedData",
-          obj: "tokenDetail"
+          element: "tokenDetail",
+          obj: "tokenDetail.encryptedData"
         }]
     },
     {
@@ -88,8 +88,8 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
       toEncrypt: [],
       toDecrypt: [
         {
-          element: "encryptedPayload.encryptedData",
-          obj: "encryptedPayload"
+          element: "encryptedPayload",
+          obj: "encryptedPayload.encryptedData"
         }]
     },
     {
@@ -164,12 +164,58 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
 {
   paths: [
     {
-      path: "/pushAccount",
+      path: "/addAccount",
       toEncrypt: [
         {
-          element: "pushFundingAccount.encryptedPayload.encryptedData",
-          obj: "pushFundingAccount.encryptedPayload"
-        }],
+          element: "encryptedPayload.encryptedData",
+          obj: "encryptedPayload"
+        }
+      ],
+      toDecrypt: []
+    },
+    {
+      path: "/closeAccount",
+      toEncrypt: [
+        {
+          element: "encryptedPayload.encryptedData",
+          obj: "encryptedPayload"
+        }
+      ],
+      toDecrypt: []
+    },
+    {
+      path: "/getPaymentAccountReference",
+      toEncrypt: [
+        {
+          element: "encryptedPayload.encryptedData",
+          obj: "encryptedPayload"
+        }
+      ],
+      toDecrypt: [
+        {
+          element: "encryptedPayload",
+          obj: "encryptedPayload.encryptedData"
+        }
+      ]
+    },
+    {
+      path: "/updateAccount",
+      toEncrypt: [
+        {
+          element: "encryptedPayload.encryptedData",
+          obj: "encryptedPayload"
+        }
+      ],
+      toDecrypt: []
+    },
+    {
+      path: "/overrideForDeleteAccount",
+      toEncrypt: [
+        {
+          element: "encryptedPayload.encryptedData",
+          obj: "encryptedPayload"
+        }
+      ],
       toDecrypt: []
     }
   ],
@@ -199,12 +245,6 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
 ### [Mastercard Pay-As-You-Go](https://developer.mastercard.com/documentation/mpqr-paygo) <a name="mastercard-pay-as-you-go"></a>
 
 ```js
-
-```
-
-### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
-
-```js
 {
   paths: [
     {
@@ -212,8 +252,8 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
       toEncrypt: [],
       toDecrypt: [
         {
-          element: "items",
-          obj: ""
+          element: "",
+          obj: "items"
         }
       ]
     },
@@ -222,8 +262,8 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
       toEncrypt: [],
       toDecrypt: [
         {
-          element: "items",
-          obj: ""
+          element: "",
+          obj: "items"
         }
       ]
     }
@@ -241,10 +281,15 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
 
   dataEncoding: 'base64',
 
-  encryptionCertificate: "./path/to/your/encryption.crt.pem",
-  privateKey: "./path/to/your/private.key"
-
+  encryptionCertificate: "./path/to/your/encryption.crt",
+  privateKey: "./path/to/private.key"
 }
+```
+
+### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
+
+```js
+
 ```
 
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
@@ -261,8 +306,8 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
         }],
       toDecrypt: [
         {
-          element: "",
-          obj: "encrypted_payload"
+          element: "encrypted_payload",
+          obj: ""
         }
       ]
     }
