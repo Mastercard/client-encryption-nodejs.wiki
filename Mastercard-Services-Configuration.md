@@ -7,7 +7,6 @@
     - [Payment Account Management](#payment-account-management)
     - [Payment Account Reference Inquiry](#payment-account-reference-inquiry)
     - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
-    - [Mastercard QR for Merchant Aggregators](#mastercard-qr-for-merchant-aggregators)
     - [Mastercard Directory Services](#mastercard-directory-services)
 
 ## Overview <a name="overview"></a>
@@ -284,12 +283,6 @@ Collection of Mastercard Services configuration object for the [NodeJS client en
   encryptionCertificate: "./path/to/your/encryption.crt",
   privateKey: "./path/to/private.key"
 }
-```
-
-### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
-
-```js
-
 ```
 
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
