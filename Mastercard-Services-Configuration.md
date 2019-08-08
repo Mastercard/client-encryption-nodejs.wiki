@@ -10,7 +10,7 @@
     - [Mastercard Directory Services](#mastercard-directory-services)
 
 ## Overview <a name="overview"></a>
-Collection of Mastercard Services configuration object for the [NodeJS client encryption](https://github.com/Mastercard/client-encryption-nodejs) library.
+Predefined service configurations for the [NodeJS client encryption](https://github.com/Mastercard/client-encryption-nodejs) library.
 
 ## Configurations <a name="configurations"></a>
 
