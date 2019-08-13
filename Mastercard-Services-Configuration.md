@@ -56,6 +56,10 @@ Predefined service configurations for the [NodeJS client encryption](https://git
         {
           element: "cardInfo.encryptedData",
           obj: "cardInfo"
+        },
+        {
+          element: "fundingAccountInfo.encryptedPayload.encryptedData",
+          obj: "fundingAccountInfo.encryptedPayload"
         }],
       toDecrypt: [
         {
@@ -70,6 +74,10 @@ Predefined service configurations for the [NodeJS client encryption](https://git
         {
           element: "cardInfo.encryptedData",
           obj: "cardInfo"
+        },
+        {
+          element: "fundingAccountInfo.encryptedPayload.encryptedData",
+          obj: "fundingAccountInfo.encryptedPayload"
         }],
       toDecrypt: []
     },
