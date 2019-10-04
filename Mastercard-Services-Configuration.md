@@ -134,7 +134,7 @@ Predefined service configurations for the [NodeJS client encryption](https://git
 {
   paths: [
     {
-      path: "/installmentConfigdata",
+      path: "/installmentConfigData",
       toEncrypt: [
         {
           element: "configReqData.primaryAccountNumber",
