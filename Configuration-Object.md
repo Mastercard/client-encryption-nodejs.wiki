@@ -10,7 +10,7 @@ To create a new `FieldLevelEncryption` or `Service`decorator object, you have to
 
 `paths`: Array of object, with the following properties:
 
-- `path`: Endpoint for which enable the payload encryption/decryption
+- `path`: All the endpoints matching this RegExp will be evaluated for encryption/decryption
 - `toEncrypt`: Array of object
   - `element`: Path to element to be encrypted in request object
   - `object`: Path to object where to store encryption fields in request object 
