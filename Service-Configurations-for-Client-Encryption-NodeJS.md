@@ -6,7 +6,7 @@
     - [Installment APIs for Financial and Non-Financial Institutions](#installment-apis-for-financial-and-non-financial-institutions)
     - [Payment Account Management](#payment-account-management)
     - [Payment Account Reference Inquiry](#payment-account-reference-inquiry)
-    - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
+    - [Mastercard Pay on Demand](#mastercard-pay-on-demand)
     - [Mastercard Directory Services](#mastercard-directory-services)
 
 ## Overview <a name="overview"></a>
@@ -45,7 +45,7 @@ Predefined service configurations for the [NodeJS client encryption](https://git
 }
 ```
 
-### [MDES  Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
+### [MDES Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
 
 ```js
 {
@@ -243,7 +243,7 @@ Predefined service configurations for the [NodeJS client encryption](https://git
 }
 ```
 
-### [Payment Account Reference Inquiry](https://developer.mastercard.com/documentation/payment-account-reference) <a name="payment-account-reference-inquiry"></a>
+### [Payment Account Reference Inquiry](https://developer.mastercard.com/product/payment-account-reference-inquiry/) <a name="payment-account-reference-inquiry"></a>
 
 ```js
 {
@@ -276,7 +276,7 @@ Predefined service configurations for the [NodeJS client encryption](https://git
 }
 ```
 
-### [Mastercard Pay-As-You-Go](https://developer.mastercard.com/documentation/mpqr-paygo) <a name="mastercard-pay-as-you-go"></a>
+### [Mastercard Pay on Demand](https://developer.mastercard.com/product/mastercard-pay-on-demand) <a name="mastercard-pay-on-demand"></a>
 
 ```js
 {
