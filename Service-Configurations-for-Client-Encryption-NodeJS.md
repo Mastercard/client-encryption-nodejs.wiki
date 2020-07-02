@@ -31,19 +31,15 @@ Predefined service configurations for the [NodeJS client encryption](https://git
         }],
       toDecrypt: []
     }
-  ],
-    
+  ],    
   oaepPaddingDigestAlgorithm: 'SHA-512',
-
   ivFieldName: 'iv',
   encryptedKeyFieldName: 'encryptedKey',
   encryptedValueFieldName: 'encryptedData',
   oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
-  publicKeyFingerprintType: "certificate",
-    
-  dataEncoding: 'hex',
-    
+  publicKeyFingerprintType: "certificate",    
+  dataEncoding: 'hex',    
   encryptionCertificate: "./path/to/your/encryption.crt"
 }
 ```
@@ -112,22 +108,16 @@ Predefined service configurations for the [NodeJS client encryption](https://git
       toDecrypt: []
     }
   ],
-
-
   oaepPaddingDigestAlgorithm: 'SHA-512',
-
   ivFieldName: 'iv',
   encryptedKeyFieldName: 'encryptedKey',
   encryptedValueFieldName: 'encryptedData',
   oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
   publicKeyFingerprintType: "certificate",
-
   dataEncoding: 'hex',
-
   encryptionCertificate: "./path/to/your/encryption.crt",
   privateKey: "./path/to/your/private.key"
-
 }
 ```
 
@@ -155,15 +145,11 @@ Predefined service configurations for the [NodeJS client encryption](https://git
       toDecrypt: []
     }
   ],
-
   oaepPaddingDigestAlgorithm: 'SHA-256',
-
   ivFieldName: 'iv',
   encryptedKeyFieldName: 'wrappedKey',
   encryptedValueFieldName: 'primaryAccountNumber',
-
   dataEncoding: 'base64',
-
   encryptionCertificate: "./path/to/your/encryption.crt"
 }
 ```
@@ -229,18 +215,14 @@ Predefined service configurations for the [NodeJS client encryption](https://git
       toDecrypt: []
     }
   ],
-
   oaepPaddingDigestAlgorithm: 'SHA-512',
-
   ivFieldName: 'iv',
   encryptedKeyFieldName: 'encryptedKey',
   encryptedValueFieldName: 'encryptedData',
   oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
   publicKeyFingerprintType: "publicKey",
-
   dataEncoding: 'hex',
-
   encryptionCertificate: "./path/to/your/encryption.crt",
   privateKey: "./path/to/private.key"
 }
@@ -305,19 +287,14 @@ Predefined service configurations for the [NodeJS client encryption](https://git
       ]
     }
   ],
-
-
   oaepPaddingDigestAlgorithm: 'SHA-512',
-
   ivFieldName: 'iv',
   encryptedKeyFieldName: 'encryptedKey',
   encryptedValueFieldName: 'items',
   oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
   publicKeyFingerprintType: "certificate",
-
   dataEncoding: 'base64',
-
   encryptionCertificate: "./path/to/your/encryption.crt",
   privateKey: "./path/to/private.key"
 }
@@ -326,7 +303,40 @@ Predefined service configurations for the [NodeJS client encryption](https://git
 ### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
 
 ```js
-TODO
+{
+  paths: [
+    {
+      path: "/transactions",
+      toEncrypt: [],
+      toDecrypt: [
+        {
+          element: "",
+          obj: "items"
+        }
+      ]
+    },
+    {
+      path: "/serviceProvider",
+      toEncrypt: [],
+      toDecrypt: [
+        {
+          element: "",
+          obj: "items"
+        }
+      ]
+    }
+  ],
+  oaepPaddingDigestAlgorithm: 'SHA-512',
+  ivFieldName: 'iv',
+  encryptedKeyFieldName: 'encryptedKey',
+  encryptedValueFieldName: 'items',
+  oaepHashingAlgorithmFieldName: 'oaepHashingAlgorithm',
+  publicKeyFingerprintFieldName: 'publicKeyFingerprint',
+  publicKeyFingerprintType: "certificate",
+  dataEncoding: 'base64',
+  encryptionCertificate: "./path/to/your/encryption.crt",
+  privateKey: "./path/to/private.key"
+}
 ```
 
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
@@ -349,22 +359,15 @@ TODO
       ]
     }
   ],
-
   oaepPaddingDigestAlgorithm: 'SHA-256',
-
   ivHeaderName: 'x-iv',
   encryptedKeyHeaderName: 'x-encrypted-key',
   oaepHashingAlgorithmHeaderName: 'x-oaep-hashing-algorithm',
   publicKeyFingerprintHeaderName: 'x-public-key-fingerprint',
-
   encryptedValueFieldName: 'data',
-
   dataEncoding: 'base64',
-
   publicKeyFingerprintType: "publicKey",
   encryptionCertificate: "./path/to/your/encryption.crt.pem",
-
-
   keyStore: "./path/to/your/keystore.p12",
   keyStoreAlias: "<yourkeyalias>",
   keyStorePassword: "<yourkeypassword>"
@@ -374,11 +377,55 @@ TODO
 ### [Buyer Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="buyer-payment-agent"></a>
 
 ```js
-TODO
+{
+  paths: [
+    {
+      path: '/buyer-agents/*',
+      toEncrypt: [{
+        element: "card",
+        obj: "encryptedCard"
+      }],
+      toDecrypt: [{
+        element: "encryptedCard",
+        obj: "card"
+      }]
+    }
+  ],
+  oaepPaddingDigestAlgorithm: 'SHA-256',
+  oaepHashingAlgorithmFieldName: 'oaepPaddingDigestAlgorithm',
+  ivFieldName: 'iv',
+  encryptedKeyFieldName: 'encryptedKey',
+  encryptedValueFieldName: 'encryptedValue',
+  dataEncoding: 'base64',
+  encryptionCertificate: './path/to/your/encryption.crt',
+  publicKeyFingerprintFieldName: 'publicKeyFingerprint',
+  publicKeyFingerprintType: 'publicKey',
+  privateKey: './path/to/private.key'
+}
 ```
 
 ### [Supplier Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="supplier-payment-agent"></a>
 
 ```js
-TODO
+{
+  paths: [
+    {
+      path: '/supplier-agents/*',
+      toEncrypt: [],
+      toDecrypt: [{
+        element: "encryptedCard",
+        obj: "card"
+      }]
+    }
+  ],
+  oaepPaddingDigestAlgorithm: 'SHA-256',
+  oaepHashingAlgorithmFieldName: 'oaepPaddingDigestAlgorithm',
+  ivFieldName: 'iv',
+  encryptedKeyFieldName: 'encryptedKey',
+  encryptedValueFieldName: 'encryptedValue',
+  dataEncoding: 'base64',
+  publicKeyFingerprintFieldName: 'publicKeyFingerprint',
+  publicKeyFingerprintType: 'publicKey',
+  privateKey: './path/to/private.key'
+}
 ```
