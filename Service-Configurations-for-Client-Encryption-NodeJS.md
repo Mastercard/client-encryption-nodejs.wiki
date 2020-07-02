@@ -7,7 +7,10 @@
     - [Payment Account Management](#payment-account-management)
     - [Payment Account Reference Inquiry](#payment-account-reference-inquiry)
     - [Mastercard Pay on Demand](#mastercard-pay-on-demand)
+    - [Mastercard QR for Merchant Aggregators](#mastercard-qr-for-merchant-aggregators)
     - [Mastercard Directory Services](#mastercard-directory-services)
+    - [Buyer Payment Agent](#buyer-payment-agent)
+    - [Supplier Payment Agent](#supplier-payment-agent)
 
 ## Overview <a name="overview"></a>
 Predefined service configurations for the [NodeJS client encryption](https://github.com/Mastercard/client-encryption-nodejs) library.
@@ -320,6 +323,12 @@ Predefined service configurations for the [NodeJS client encryption](https://git
 }
 ```
 
+### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
+
+```js
+TODO
+```
+
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
 
 ```js
@@ -360,4 +369,16 @@ Predefined service configurations for the [NodeJS client encryption](https://git
   keyStoreAlias: "<yourkeyalias>",
   keyStorePassword: "<yourkeypassword>"
 }
+```
+
+### [Buyer Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="buyer-payment-agent"></a>
+
+```js
+TODO
+```
+
+### [Supplier Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="supplier-payment-agent"></a>
+
+```js
+TODO
 ```
