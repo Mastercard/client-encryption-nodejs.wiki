@@ -120,7 +120,7 @@ Predefined service configurations for the [NodeJS client encryption](https://git
 }
 ```
 
-### Installment APIs <a name="installment-apis-for-financial-and-non-financial-institutions"></a>
+### Installment APIs <a name="installment-apis"></a>
 
 ```js
 {
