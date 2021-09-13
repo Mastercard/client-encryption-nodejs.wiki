@@ -15,8 +15,8 @@ To create a new `FieldLevelEncryption` or `Service`decorator object, you have to
   - `element`: Path to the element to be encrypted in the request object
   - `obj`: Path to the element where to store encryption fields in the request object 
 - `toDecrypt`: Array of object
-  - `element`: path to the element in the encrypted response
-  - `obj`: path to the element where to store decrypted fields
+  - `element`: Path to the element in the encrypted response
+  - `obj`: Path to the element where to store decrypted fields
 
 `oaepPaddingDigestAlgorithm`: OAEP padding digest algorithm to use (SHA-256 or SHA-512)
 
