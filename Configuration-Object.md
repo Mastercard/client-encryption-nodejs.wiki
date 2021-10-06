@@ -62,7 +62,7 @@ To create a new `FieldLevelEncryption` or `Service`decorator object, you have to
 
 ### Using Private key store
 
-`keyStore`: path to private key store (.p12)
+`keyStore`: path to private key store (.p12, .pem, .der)
 
 `keyStoreAlias`: key store alias
 
