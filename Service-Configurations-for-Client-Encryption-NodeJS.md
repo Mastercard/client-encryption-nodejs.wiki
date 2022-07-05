@@ -409,7 +409,7 @@ Predefined service configurations for the [NodeJS client encryption](https://git
     }],
     toEncrypt: [{
       element: '$',
-      "obj": '$'
+      obj: '$'
     }]
   }],
   publicKeyFingerprint: 'b81d...852ce'
