@@ -10,6 +10,7 @@
     - [Mastercard Directory Services](#mastercard-directory-services)
     - [Buyer Payment Agent](#buyer-payment-agent)
     - [Supplier Payment Agent](#supplier-payment-agent)
+    - [Mastercard ID Assist](#id-assist)
 
 ## Overview <a name="overview"></a>
 Predefined service configurations for the [NodeJS client encryption](https://github.com/Mastercard/client-encryption-nodejs) library.
@@ -387,5 +388,30 @@ Predefined service configurations for the [NodeJS client encryption](https://git
   publicKeyFingerprintFieldName: 'publicKeyFingerprint',
   publicKeyFingerprintType: 'publicKey',
   privateKey: './path/to/private.key'
+}
+```
+
+### Mastercard ID Assist <a name="id-assist"></a>
+
+```js
+{
+  mode: 'JWE',
+  encryptionCertificate: './path/to/encryption-cert.pem',
+  keyStore: './path/to/key-store.p12',
+  keyStoreAlias: 'keyalias',
+  keyStorePassword: 'keystorepassword',
+  encryptedValueFieldName: 'encryptedData',
+  paths: [{
+    path: '/user-verifications',
+    toDecrypt: [{
+      element: '$',
+      obj: '$'
+    }],
+    toEncrypt: [{
+      element: '$',
+      "obj": '$'
+    }]
+  }],
+  publicKeyFingerprint: 'b81d...852ce'
 }
 ```
